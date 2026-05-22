@@ -1,11 +1,16 @@
 # Liftory - 筋トレ記録 PWA
 
+**公開URL: https://machonaengineer.github.io/trainingapplication/**
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#ライセンス)
 [![Built with Next.js](https://img.shields.io/badge/Built%20with-Next.js%2015-black)](#技術スタック)
 [![PWA](https://img.shields.io/badge/PWA-installable-blue)](#公開--デプロイ手順)
 
 ジムで最速で記録でき、あとから成長が見える筋トレログ。
 完全無料、広告なし、アカウント不要、オフラインでも動作する PWA です。
+
+スマホで上記URLを開き、Safari の共有ボタンや Chrome のメニューから「ホーム画面に追加」してください。
+一度開けば、以降は機内モードでも全機能が動きます。
 
 - 完全無料 (有料 API、有料 DB、有料ホスティングを一切使いません)
 - 広告ゼロ・トラッキングゼロ
@@ -54,18 +59,36 @@
 このアプリは静的書き出し (`next build` で `out/` を生成) するので、
 GitHub Pages や Cloudflare Pages 等の無料ホスティングにそのまま乗ります。
 
-### 方法A: GitHub Pages (推奨・完全無料・期限なし)
+### 方法A: GitHub Pages (本リポジトリで採用 / 完全無料・期限なし)
 
-リポジトリに含まれる `.github/workflows/deploy.yml` が自動でデプロイします。
+このリポジトリは既に GitHub Pages で公開されています:
+**https://machonaengineer.github.io/trainingapplication/**
 
-1. リポジトリ設定 → **Pages** → "Source" を **GitHub Actions** に変更
-2. `main` または `claude/workout-tracking-pwa-fGSFc` ブランチに push
-3. GitHub Actions が `npm ci && npm test && npm run build` を実行
-4. `actions/deploy-pages` が `out/` を Pages に公開
-5. 公開URL: `https://<github-username>.github.io/trainingapplication/`
+公開の仕組みは2系統あり、片方が使えなくてももう片方で動きます。
 
-このリポジトリでは `https://machonaengineer.github.io/trainingapplication/`
-が公開URLになります。
+**ルートA-1: gh-pages ブランチ (現在使用中)**
+
+`gh-pages` ブランチに `DEPLOY_TARGET=github-pages npm run build` の成果物 (`out/`) を
+そのまま push してあります。Pages の "Source" を **Deploy from a branch** にして
+Branch = `gh-pages` / `/(root)` を選ぶだけで公開されます。
+
+```bash
+# 再デプロイ手順
+DEPLOY_TARGET=github-pages npm run build
+git checkout --orphan gh-pages-tmp
+git rm -rf .
+cp -r out/. .
+touch .nojekyll
+git add -A && git commit -m "publish"
+git push -f origin gh-pages-tmp:gh-pages
+git checkout claude/workout-tracking-pwa-fGSFc
+```
+
+**ルートA-2: GitHub Actions ワークフロー**
+
+`.github/workflows/deploy.yml` も同梱しており、Source を
+**GitHub Actions** に切り替えれば push のたびに自動で `npm ci && npm test && npm run build`
+→ Pages 公開、まで走ります。
 
 > ストア公開 (App Store, Google Play) は有料のため行っていません。
 > 代わりに iOS Safari / Android Chrome で「ホーム画面に追加」してください。
