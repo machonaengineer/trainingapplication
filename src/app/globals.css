@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0b0d10;
+  color: #f5f7fa;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Hiragino Sans',
+    'Hiragino Kaku Gothic ProN',
+    'Noto Sans JP',
+    'Yu Gothic',
+    Meiryo,
+    system-ui,
+    sans-serif;
+  font-feature-settings: 'palt' 1;
+  min-height: 100dvh;
+  overscroll-behavior-y: contain;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Hide scrollbar on horizontal tab strips while keeping scrollable */
+.scroll-x-hidden::-webkit-scrollbar {
+  display: none;
+}
+.scroll-x-hidden {
+  scrollbar-width: none;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold transition-colors;
+    min-height: 44px;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-bg-base hover:bg-accent-dim;
+  }
+  .btn-secondary {
+    @apply btn bg-bg-elev text-ink hover:bg-line border border-line;
+  }
+  .btn-ghost {
+    @apply btn text-ink hover:bg-bg-elev;
+  }
+  .btn-danger {
+    @apply btn bg-danger/20 text-danger hover:bg-danger/30 border border-danger/40;
+  }
+  .card {
+    @apply rounded-2xl bg-bg-card border border-line p-4;
+  }
+  .input {
+    @apply w-full rounded-xl bg-bg-elev border border-line px-3 py-3 text-ink placeholder-ink-dim;
+    min-height: 44px;
+  }
+  .input-num {
+    @apply input text-center font-mono text-xl;
+  }
+  .pill {
+    @apply inline-flex items-center justify-center rounded-full px-3 py-1.5 text-sm border border-line bg-bg-elev;
+  }
+  .pill-active {
+    @apply pill bg-accent/15 border-accent/40 text-accent;
+  }
+  .section-title {
+    @apply text-ink-muted text-sm uppercase tracking-wide;
+  }
+}
